@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Celestial Wish for Someone Special</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --space-bg: linear-gradient(135deg, #0F0E12 0%, #1A1921 50%, #131217 100%);
+            --gold-accent: #DFBA73;
+            --gold-light: #F4E3C1;
+            --text-light: #F3EFEA;
+            --text-dim: #9A93A3;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.07);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; min-height: 100%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--space-bg);
+            color: var(--text-light);
+            box-sizing: border-box;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- BACKGROUND ENGINE: KOSMIK & BINTANG JATUH --- */
+        #spaceCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 2;
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 60px 24px;
+            box-sizing: border-box;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+        .italic { font-style: italic; }
+
+        /* --- TIPOGRAFI DEWA (HEADER LUXURY) --- */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        header .meta-tag {
+            font-size: 9px; letter-spacing: 6px;
+            text-transform: uppercase; color: var(--gold-accent);
+            font-weight: 600; display: block; margin-bottom: 12px;
+        }
+        header h1 {
+            font-size: 38px; font-weight: 300;
+            margin: 0; line-height: 1.2;
+            background: linear-gradient(180deg, #FFFFFF 0%, #D2C9BD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- ARTWORK ESSEI / PUISI ELEGANT --- */
+        .manifesto-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 35px 28px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .manifesto-box p {
+            font-size: 14px; line-height: 1.8;
+            color: #DDD8D1; font-weight: 300;
+            margin: 0 0 20px 0;
+        }
+        .manifesto-box p:last-child { margin-bottom: 0; }
+
+        .divider-line {
+            width: 40px; height: 1px;
+            background: var(--gold-accent);
+            margin: 25px auto;
+            opacity: 0.5;
+        }
+
+        /* --- INTERACTIVE GOLDEN SCRATCH CARD --- */
+        .scratch-wrapper {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .scratch-label {
+            font-size: 10px; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--text-dim);
+            margin-bottom: 16px; display: block;
+        }
+        .scratch-inner-container {
+            position: relative;
+            width: 100%; height: 160px;
+            border-radius: 20px; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            background: #18171E;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .secret-message {
+            position: absolute; inset: 0;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            padding: 24px; box-sizing: border-box; text-align: center;
+        }
+        .secret-message h3 {
+            margin: 0 0 6px 0; font-size: 16px; color: var(--gold-accent); font-weight: 400;
+        }
+        .secret-message p {
+            font-size: 12.5px; line-height: 1.6; color: #C4BFB7; margin: 0; font-weight: 300;
+        }
+        #scratchCanvas {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            cursor: crosshair; z-index: 5; touch-action: none;
+        }
+
+        /* --- THE QUANTUM BURN CARD --- */
+        .quantum-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px; padding: 30px 24px; text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .quantum-card h2 {
+            font-size: 18px; font-weight: 300; margin: 0 0 8px 0; letter-spacing: 0.5px;
+        }
+        .quantum-card p.sub {
+            font-size: 11px; color: var(--text-dim); margin: 0 0 20px 0; letter-spacing: 0.5px;
+        }
+        .quantum-card textarea {
+            width: 100%; height: 90px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 14px;
+            padding: 16px; resize: none; outline: none;
+            font-family: inherit; font-size: 13px; line-height: 1.6;
+            box-sizing: border-box; text-align: center; color: var(--text-light);
+            transition: all 0.3s;
+        }
+        .quantum-card textarea:focus {
+            border-color: var(--gold-accent);
+            background: rgba(0,0,0,0.3);
+        }
+
+        .btn-luxury {
+            background: linear-gradient(135deg, #D4AF37 0%, #AA7C11 100%);
+            color: #111; border: none; padding: 14px 36px; border-radius: 50px;
+            font-size: 11px; font-weight: 600; letter-spacing: 2px;
+            text-transform: uppercase; cursor: pointer; margin-top: 20px;
+            box-shadow: 0 8px 20px rgba(170, 124, 17, 0.25);
+            transition: all 0.4s ease;
+        }
+        .btn-luxury:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(170, 124, 17, 0.4);
+        }
+
+        .dissolve-animation { animation: quantumDissolve 1.4s forwards ease-in-out; pointer-events: none; }
+        @keyframes quantumDissolve {
+            0% { opacity: 1; filter: blur(0) brightness(1); }
+            40% { filter: blur(2px) brightness(1.5); }
+            100% { opacity: 0; filter: blur(15px) brightness(0); transform: translateY(-40px) scale(0.95); }
+        }
+
+        /* --- CELESTIAL BADGE RESULST --- */
+        #finalBadge { display: none; opacity: 0; transform: translateY(30px); transition: all 1.2s cubic-bezier(0.075, 0.82, 0.165, 1); }
+        .badge-box {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(223, 186, 115, 0.2);
+            border-radius: 24px; padding: 40px 24px; text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        footer { text-align: center; font-size: 9px; color: #5C5763; margin-top: 60px; letter-spacing: 2px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+    <canvas id="spaceCanvas"></canvas>
+
+    <div class="main-container">
+        
+        <header>
+            <span class="meta-tag">A Beautiful Closure</span>
+            <h1 class="serif italic">Selamat Ulang Tahun</h1>
+        </header>
+
+        <div class="manifesto-box">
+            <p class="serif italic" style="font-size: 18px; color: var(--gold-accent); margin-bottom: 16px;">Waktu Senyap yang Berputar</p>
+            <p>haii, walaupun kita sudah berbeda arah tujuan dan memiliki langkah yang beda, namun aku mau, kamu bahagia dalam kondisi apapun dan dimana pun kamu berada.</p>
+            <div class="divider-line"></div>
+            <p>Semoga setelah penambahan usia ini, kamu semakin yakin apa yang kamu pijak dan apa yang kamu langkah untuk kedepannya ya...</p>
+        </div>
+
+        <div class="scratch-wrapper">
+            <span class="scratch-label">Gesek Layarnya Coba Deh. 🌌</span>
+            <div class="scratch-inner-container">
+                <div class="secret-message">
+                    <h3 class="serif">Celestial Wish</h3>
+                    <p>Semoga di usia baru ini, jiwamu ditenangkan dari segala riuh, keputusanmu selalu membawa damai, dan langkahmu dikelilingi kebaikan semesta. Selamat berproses.</p>
+                </div>
+                <canvas id="scratchCanvas"></canvas>
+            </div>
+        </div>
+
+        <div id="burnWrapper" class="quantum-card">
+            <h2 class="serif">Larutkan Doa Baik</h2>
+            <p class="sub">Tulis sebuah kalimat yang kamu mau capai di tahun ini dan hmur ini.</p>
+            <textarea id="boxWish" placeholder="Tulis doa atau kata penutup yang tulus di sini..."></textarea>
+            <br>
+            <button onclick="triggerQuantumBurn()" class="btn-luxury">Lepaskan Ke Semesta</button>
+        </div>
+
+        <div id="finalBadge">
+            <div class="badge-box">
+                <div style="font-size:26px; margin-bottom:14px; color: var(--gold-accent);">✦</div>
+                <h3 class="serif" style="margin: 0 0 10px 0; font-weight: 300; font-size: 20px; color: var(--gold-accent);">Jiwa yang Lapang</h3>
+                <p style="font-size: 12.5px; color: #BDB7AE; line-height: 1.8; margin: 0; font-weight: 300;">
+                    Harapan tulusmu sudah resmi dilarutkan dan mengudara bersama gugusan bintang semesta. Mengingat masa lalu dengan doa kebaikan adalah tingkat kedewasaan tertinggi. Terima kasih sudah berproses dengan sangat hebat.
+                </p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 • Infinite Memory & Peace</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- ENGINE 1: LIVE SPACE COSMIC PARTICLES ---
+        const canvas = document.getElementById('spaceCanvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let mouse = { x: null, y: null };
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5;
+                this.baseX = this.x;
+                this.baseY = this.y;
+                this.density = (Math.random() * 30) + 15;
+                this.alpha = Math.random() * 0.7 + 0.3;
+                this.blinkSpeed = Math.random() * 0.01 + 0.005;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.fillStyle = `rgba(223, 186, 115, ${this.alpha})`;
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            update() {
+                // Efek kedip bintang
+                this.alpha += this.blinkSpeed;
+                if (this.alpha > 0.9 || this.alpha < 0.2) this.blinkSpeed = -this.blinkSpeed;
+
+                // Interaksi tarikan rasi bintang pas disentuh
+                if (mouse.x != null) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 120) {
+                        let force = (120 - distance) / 120;
+                        this.x += (dx / distance) * force * 2;
+                        this.y += (dy / distance) * force * 2;
+                    } else {
+                        if (this.x !== this.baseX) this.x -= (this.x - this.baseX) * 0.05;
+                        if (this.y !== this.baseY) this.y -= (this.y - this.baseY) * 0.05;
+                    }
+                }
+            }
+        }
+
+        for(let i=0; i<80; i++) stars.push(new Star());
+
+        // Tracking sentuhan/mouse jari
+        window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+        window.addEventListener('touchmove', (e) => { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; });
+        window.addEventListener('touchend', () => { mouse.x = null; mouse.y = null; });
+
+        function animateStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(s => { s.update(); s.draw(); });
+            requestAnimationFrame(animateStars);
+        }
+        animateStars();
+
+
+        // --- ENGINE 2: GOLDEN USAP LAYAR (SCRATCH CARD) ---
+        const sCanvas = document.getElementById('scratchCanvas');
+        const sCtx = sCanvas.getContext('2d');
+        let isDrawing = false;
+
+        function initScratchCard() {
+            sCanvas.width = sCanvas.offsetWidth;
+            sCanvas.height = sCanvas.offsetHeight;
+            
+            // Warna lapisan logam emas pudar premium (Cosmic Gold Dust)
+            let grad = sCtx.createLinearGradient(0, 0, sCanvas.width, sCanvas.height);
+            grad.addColorStop(0, '#2B2721');
+            grad.addColorStop(0.5, '#423B30');
+            grad.addColorStop(1, '#25221C');
+            sCtx.fillStyle = grad;
+            sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
+            
+            // Garis bingkai aksen emas halus
+            sCtx.strokeStyle = 'rgba(223, 186, 115, 0.2)';
+            sCtx.lineWidth = 2;
+            sCtx.strokeRect(5, 5, sCanvas.width - 10, sCanvas.height - 10);
+
+            // Teks petunjuk
+            sCtx.font = '300 11px "Plus Jakarta Sans", sans-serif';
+            sCtx.fillStyle = '#DFBA73';
+            sCtx.textAlign = 'center';
+            sCtx.letterSpacing = '1.5px';
+            sCtx.fillText('USAP DENGAN JARI DI SINI ✦', sCanvas.width / 2, sCanvas.height / 2 + 4);
+        }
+        setTimeout(initScratchCard, 400);
+
+        function scratch(e) {
+            if (!isDrawing) return;
+            const rect = sCanvas.getBoundingClientRect();
+            const clientX = e.clientX || e.touches[0].clientX;
+            const clientY = e.clientY || e.touches[0].clientY;
+            
+            sCtx.globalCompositeOperation = 'destination-out';
+            sCtx.beginPath();
+            sCtx.arc(clientX - rect.left, clientY - rect.top, 24, 0, Math.PI * 2);
+            sCtx.fill();
+        }
+        sCanvas.addEventListener('mousedown', () => isDrawing = true);
+        sCanvas.addEventListener('touchstart', () => isDrawing = true);
+        window.addEventListener('mouseup', () => isDrawing = false);
+        window.addEventListener('touchend', () => isDrawing = false);
+        sCanvas.addEventListener('mousemove', scratch);
+        sCanvas.addEventListener('touchmove', scratch);
+
+
+        // --- ENGINE 3: QUANTUM DISSOLVE EFFECT (LARUTKAN DOA) ---
+        function triggerQuantumBurn() {
+            const input = document.getElementById('boxWish');
+            const wrapper = document.getElementById('burnWrapper');
+            const finalBadge = document.getElementById('finalBadge');
+
+            if (!input.value.trim()) {
+                alert("Tuliskan sebaris doamu terlebih dahulu.");
+                return;
+            }
+
+            // Tambahkan efek larut
+            wrapper.classList.add('dissolve-animation');
+
+            // Monster effect: ubah semua bintang jadi bergerak cepat ke atas saat dilepas
+            stars.forEach(s => {
+                s.blinkSpeed *= 5;
+                s.baseY -= 300; // Membuat bintang seolah tersedot ke atas langit
+            });
+
+            setTimeout(() => {
+                wrapper.style.display = 'none';
+                finalBadge.style.display = 'block';
+                setTimeout(() => {
+                    finalBadge.style.opacity = '1';
+                    finalBadge.style.transform = 'translateY(0)';
+                    finalBadge.scrollIntoView({ behavior: 'smooth' });
+                }, 50);
+            }, 1400);
+        }
+    </script>
+</body>
+</html>
